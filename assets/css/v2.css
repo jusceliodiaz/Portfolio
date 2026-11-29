@@ -877,3 +877,10 @@ dialog.gal .gal-t,
 .gal-tall .gal-still video {
   aspect-ratio: 9 / 16;
 }
+
+/* Making of: five portrait clips in one row on desktop */
+@media (min-width: 1001px) {
+  .gal-tall-5 .gal-stills { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* Portrait renders mixing 9:16 and 3:4 sources: each row keeps its own natural height */
+.gal-natural .gal-still img { aspect-ratio: auto; }
