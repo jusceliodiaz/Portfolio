@@ -884,3 +884,96 @@ dialog.gal .gal-t,
 }
 /* Portrait renders mixing 9:16 and 3:4 sources: each row keeps its own natural height */
 .gal-natural .gal-still img { aspect-ratio: auto; }
+
+@media (min-width: 1001px) {
+  .gal-tall-6 .gal-stills { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+/* Yacht strip: the newest render leads as a 2 x 2 tile, so 1 + 8 still closes every row */
+.gal-spark-more-4 .gal-spark-feat { grid-column: span 2; grid-row: span 2; }
+.gal-spark-more-4 .gal-spark-feat img { height: 100%; aspect-ratio: auto; }
+@media (max-width: 560px) {
+  .gal-spark-more-4 .gal-spark-r:last-child:nth-child(odd) { grid-column: auto; }
+  .gal-spark-more-4 .gal-spark-r:last-child:nth-child(odd) img { aspect-ratio: 3 / 4; }
+}
+
+/* ---------- Making of page ---------- */
+.mk-head { align-items: end; padding-bottom: clamp(8px, 2vw, 24px); }
+.mk-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.mk-clips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
+}
+.mk-clip { margin: 0; }
+.mk-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1152 / 2016;
+  object-fit: cover;
+  background: #000;
+  border-radius: 4px;
+}
+.mk-clip figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  padding: 12px 2px 0;
+}
+.mk-clip figcaption b { font: 600 1rem/1.3 var(--display); }
+.mk-clip figcaption span:last-child { grid-column: 2; color: var(--muted); font-size: 0.875rem; }
+.mk-no { font: 500 0.6875rem/1.9 var(--mono); color: var(--signal); }
+.mk-renders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.mk-r { display: block; overflow: hidden; background: #000; }
+.mk-r img, .mk-r video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+a.mk-r:hover img { transform: scale(1.035); }
+.mk-end { text-align: left; }
+.mk-end h2 { margin: 0 0 10px; font: 650 clamp(1.6rem, 3vw, 2.4rem) / 1.05 var(--display); letter-spacing: -0.02em; }
+.mk-end p { margin: 0 0 22px; color: rgb(235 233 228 / 0.8); max-width: 52ch; }
+.mk-end .mk-cta { justify-content: flex-start; }
+@media (max-width: 900px) {
+  .mk-cta { justify-content: flex-start; }
+  .mk-clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mk-renders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Making of v2: one column head with the buttons under the copy; all six clips on one screen */
+.mk-head { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: clamp(28px, 4vw, 56px); }
+.mk-head .mk-cta, .mk-end .mk-cta { justify-content: flex-start; }
+.mk-clips {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 14px);
+  /* width that lets the 4:7 clips plus captions fit in the viewport height */
+  max-width: calc((100svh - 440px) * 0.5714 * 6 + 70px);
+  min-width: min(100%, 900px);
+}
+.mk-clip figcaption { padding-top: 10px; }
+.mk-clip figcaption b { font-size: 0.9375rem; }
+.mk-clip figcaption span:last-child { display: none; }
+@media (max-width: 900px) {
+  .mk-clips { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+}
+.mk-head { padding-bottom: 0; }
+.mk-head h1 { margin: 6px 0 10px; }
+.sec.mk-sec { padding-top: clamp(20px, 2.6vw, 36px); border-top: 0; }
+
+/* Render mosaic: lead image 2 x 2, one loop 2 wide, every row closes (4 cols, 2 on small screens) */
+.mk-renders { grid-auto-flow: dense; }
+.mk-feat { grid-column: span 2; grid-row: span 2; }
+.mk-wide { grid-column: span 2; }
+.mk-feat, .mk-wide, .gal-spark-more-4 .gal-spark-wide { position: relative; }
+/* media fills the cell without sizing the row; the neighbours set the row height */
+.mk-feat :is(img, video), .mk-wide :is(img, video), .gal-spark-more-4 .gal-spark-wide :is(img, video) {
+  position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover;
+}
+.gal-spark-more-4 .gal-spark-wide { grid-column: span 2; }

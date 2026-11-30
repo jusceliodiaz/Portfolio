@@ -26,6 +26,7 @@ const PAGES = {
   'vr-realtime': 'og-vr-realtime',
   'ai-generative': 'og-ai-generative',
   cv: 'og-cv',
+  'making-of': 'og-making',
 };
 const urlOf = (page, lang) =>
   `${SITE}/${lang === 'de' ? 'de/' : ''}${page === 'index' ? '' : page + '.html'}`;
