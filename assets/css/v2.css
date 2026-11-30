@@ -1017,3 +1017,14 @@ a.mk-r:hover img { transform: scale(1.035); }
 @media (min-width: 901px) {
   .mk-clips { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: calc((100svh - 440px) * 0.5714 * 8 + 98px); }
 }
+
+@media (min-width: 1001px) {
+  .gal-tall-9 .gal-stills { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+}
+@media (min-width: 901px) {
+  .mk-clips { grid-template-columns: repeat(9, minmax(0, 1fr)); max-width: calc((100svh - 440px) * 0.5714 * 9 + 112px); }
+  .mk-renders { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* two 3:4 stills side by side, never cropped */
+.gal-pair .gal-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gal-pair .gal-still img { aspect-ratio: 1643 / 2200; height: auto; }
