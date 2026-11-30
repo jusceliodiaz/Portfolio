@@ -1002,3 +1002,10 @@ a.mk-r:hover img { transform: scale(1.035); }
 @media (max-width: 900px) {
   .mk-renders, .mk-loops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* hero: five channels */
+.hero-ch { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .hero-ch { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .hero-ch b { font-size: 0.6875rem; }
+}

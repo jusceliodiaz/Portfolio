@@ -143,7 +143,9 @@ function initHero(reduce) {
   vids.forEach((v, k) => {
     v.addEventListener('timeupdate', () => {
       if (k !== cur) return;
-      const p = Math.min(v.currentTime / Math.min(v.duration || MAX, MAX), 1);
+      // data-full: this channel plays its whole film before moving on
+      const len = v.hasAttribute('data-full') ? v.duration || MAX : Math.min(v.duration || MAX, MAX);
+      const p = Math.min(v.currentTime / len, 1);
       btns[k].style.setProperty('--p', p);
       if (p >= 1) advance(k);
     });
