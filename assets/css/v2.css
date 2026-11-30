@@ -977,3 +977,11 @@ a.mk-r:hover img { transform: scale(1.035); }
   position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover;
 }
 .gal-spark-more-4 .gal-spark-wide { grid-column: span 2; }
+
+@media (min-width: 1001px) {
+  .gal-tall-7 .gal-stills { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+/* Making of page: seven clips in one row */
+@media (min-width: 901px) {
+  .mk-clips { grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: calc((100svh - 440px) * 0.5714 * 7 + 84px); }
+}
