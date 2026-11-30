@@ -64,7 +64,14 @@ function initGrid() {
   if (!reduce && 'IntersectionObserver' in window) {
     const seen = new Set();
     const sync = () => {
-      const on = $('dialog[open]') ? [] : vids.filter((v) => seen.has(v)).slice(0, LITE ? 2 : Infinity);
+      const vis = $('dialog[open]') ? [] : vids.filter((v) => seen.has(v));
+      // phones: at most 2 large videos, but small grid clips (making of, loops) may all run, up to 8
+      let big = 0;
+      const on = !LITE
+        ? vis
+        : vis
+            .filter((v) => (v.offsetWidth > innerWidth * 0.55 ? ++big <= 2 : true))
+            .slice(0, 8);
       vids.forEach((v) => (on.includes(v) ? wake(v) : rest(v)));
     };
     const io = new IntersectionObserver(

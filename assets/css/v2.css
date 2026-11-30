@@ -1009,3 +1009,11 @@ a.mk-r:hover img { transform: scale(1.035); }
   .hero-ch { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .hero-ch b { font-size: 0.6875rem; }
 }
+
+@media (min-width: 1001px) {
+  .gal-tall-8 .gal-stills { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+/* Making of page: eight clips in one row */
+@media (min-width: 901px) {
+  .mk-clips { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: calc((100svh - 440px) * 0.5714 * 8 + 98px); }
+}
