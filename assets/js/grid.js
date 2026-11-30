@@ -340,7 +340,9 @@ function initTiles(grid, tiles, free = []) {
     let bestItems = items;
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const fixed = Math.min(6, items.length);
+    // leading tall tiles (AI page clips) stay in order so their rows close; only what follows is shuffled
+    const lead = items.findIndex((t) => !t.hasAttribute('data-tall'));
+    const fixed = Math.max(Math.min(6, items.length), lead < 0 ? items.length : lead);
     for (let k = 0; best.holes && k < 600; k++) {
       const tail = items.slice(fixed);
       for (let i = tail.length - 1; i > 0; i--) {

@@ -985,3 +985,20 @@ a.mk-r:hover img { transform: scale(1.035); }
 @media (min-width: 901px) {
   .mk-clips { grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: calc((100svh - 440px) * 0.5714 * 7 + 84px); }
 }
+.gal-spark-more-4 { grid-auto-flow: dense; }
+/* a row made only of 2-wide tiles still needs a height: 2 cells of 3:4 */
+.mk-wide, .gal-spark-more-4 .gal-spark-wide { aspect-ratio: 3 / 2; }
+
+/* Videos keep their own 4:7 frame everywhere: never cropped wide, never blown up */
+.gal-spark-r video, .gal-tall .gal-still video, .gal-natural .gal-still video { aspect-ratio: 1152 / 2016; height: auto; }
+.mk-renders { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mk-loops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 4px;
+}
+.mk-loop video { display: block; width: 100%; aspect-ratio: 1152 / 2016; object-fit: cover; background: #000; }
+@media (max-width: 900px) {
+  .mk-renders, .mk-loops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
