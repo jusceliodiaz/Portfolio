@@ -1028,3 +1028,18 @@ a.mk-r:hover img { transform: scale(1.035); }
 /* two 3:4 stills side by side, never cropped */
 .gal-pair .gal-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gal-pair .gal-still img { aspect-ratio: 1643 / 2200; height: auto; }
+
+/* Making of: nine clips in two centred rows (5 + 4) on desktop, bigger than one long strip */
+@media (min-width: 901px) {
+  .mk-clips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+  }
+  .mk-clip { flex: 0 0 calc((100% - 4 * clamp(8px, 1vw, 14px)) / 5); }
+}
+@media (min-width: 1001px) {
+  .gal-tall-9 .gal-stills { display: flex; flex-wrap: wrap; justify-content: center; }
+  .gal-tall-9 .gal-still { flex: 0 0 20%; }
+}
