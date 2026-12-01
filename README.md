@@ -12,7 +12,7 @@ English pages live in the root and are the source of truth. `npm run build` rege
 - `de/*.html` — German pages, translated with `i18n/de.json` (an English string missing from the
   dictionary stays in English, so add new strings there when you change copy);
 - the SEO block in every page's `<head>`: canonical, `hreflang` en/de/x-default, Open Graph, Twitter card,
-  Berlin geo tags and JSON-LD (Person) on home and CV;
+  Curitiba (BR-PR) geo tags and JSON-LD (Person) on home and CV;
 - `sitemap.xml` with en/de alternates.
 
 Each page has an **EN / DE** switch (`a[data-lang-switch]`); the build points it at the same page in the other language.
