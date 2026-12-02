@@ -1064,3 +1064,11 @@ a.mk-r:hover img { transform: scale(1.035); }
   .grid[data-f='comfy'] { --cols: 15; }
 }
 .gal-one .gal-stills { grid-template-columns: minmax(0, 1fr); max-width: min(560px, 100%); }
+
+/* Real-time cards: three per row on desktop (two read too large) */
+@media (min-width: 901px) {
+  .works:not(.works-4) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .works:not(.works-3):not(.works-4) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
