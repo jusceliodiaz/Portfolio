@@ -1063,3 +1063,4 @@ a.mk-r:hover img { transform: scale(1.035); }
 @media (min-width: 1101px) {
   .grid[data-f='comfy'] { --cols: 15; }
 }
+.gal-one .gal-stills { grid-template-columns: minmax(0, 1fr); max-width: min(560px, 100%); }

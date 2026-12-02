@@ -241,7 +241,7 @@ function initTiles(grid, tiles, free = []) {
     if (f === 'figur' || f === 'auto') return cols >= 12 ? [4, 3] : [3, 2];
     // portrait clips (making-of) keep their 4:7 shape; everything else is an equal square
     // AI page on desktop: 15 columns = five tiles per row; the reel spans two
-    if (f === 'comfy' && cols >= 15) return t.hasAttribute('data-tall') ? [3, 5] : t.hasAttribute('data-wide') ? [6, 3] : [3, 3];
+    if (f === 'comfy' && cols >= 15) return t.hasAttribute('data-tall') ? [3, 5] : t.hasAttribute('data-wide') ? [6, 3] : t.hasAttribute('data-feat') ? [6, 6] : [3, 3];
     if (f === 'comfy' && t.hasAttribute('data-tall')) return cols >= 12 ? [4, 7] : cols >= 6 ? [2, 4] : [3, 5];
     if (f === 'comfy') return cols >= 12 ? [4, 4] : cols >= 6 ? [2, 2] : [3, 3];
     const cs = getComputedStyle(t);
