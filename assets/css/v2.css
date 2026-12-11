@@ -1078,3 +1078,14 @@ a.mk-r:hover img { transform: scale(1.035); }
   .hero { height: max(600px, calc(100svh - 140px)); }
   .hero + .sec { padding-top: 32px; }
 }
+
+/* Jet look development: two justified rows (5 + 4), every image and clip at its own ratio, same height per row */
+.gal-just .gal-stills { display: flex; flex-wrap: wrap; }
+.gal-just .gal-still { min-width: 0; }
+.gal-just .gal-still :is(img, video) { width: 100%; height: auto; aspect-ratio: auto; display: block; }
+.gal-just .gal-still video { aspect-ratio: 1152 / 2016; }
+.gal-just .gal-break { flex-basis: 100%; height: 0; }
+@media (max-width: 900px) {
+  .gal-just .gal-stills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gal-just .gal-break { display: none; }
+}
