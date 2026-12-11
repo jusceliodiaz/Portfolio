@@ -1004,9 +1004,9 @@ a.mk-r:hover img { transform: scale(1.035); }
 }
 
 /* hero: five channels */
-.hero-ch { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.hero-ch { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 760px) {
-  .hero-ch { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .hero-ch { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .hero-ch b { font-size: 0.6875rem; }
 }
 
@@ -1071,4 +1071,10 @@ a.mk-r:hover img { transform: scale(1.035); }
 }
 @media (min-width: 681px) and (max-width: 900px) {
   .works:not(.works-3):not(.works-4) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Hero fills the screen down to a peek of "Real-time work" (no dead band under the video) */
+@media (min-width: 761px) {
+  .hero { height: max(600px, calc(100svh - 140px)); }
+  .hero + .sec { padding-top: 32px; }
 }

@@ -70,32 +70,26 @@
       <!-- Hero: a camera switcher over four real-time captures (grid.js initHero) -->
       <section class="hero" aria-labelledby="hero-h">
         <div class="hero-media">
-          <video class="is-on" muted playsinline preload="auto" poster="assets/img/home/hero_yacht.jpg" aria-label="Yacht Configurator in Unreal Engine: daylight, hotspots and hull, deck and sail finishes changed live">
-            <source media="(max-width: 900px) and (orientation: portrait)" src="assets/video/home/hero_yacht-m.mp4" type="video/mp4">
-            <source media="(max-width: 900px)" src="assets/video/vr/yatch_game-m.mp4" type="video/mp4">
-            <source src="assets/video/vr/yatch_game.mp4" type="video/mp4">
+          <video class="is-on" data-full="" muted playsinline preload="auto" poster="assets/img/home/hero_rt.jpg" aria-label="Real-time configurators in Unreal Engine: yacht, private jet, car and interior">
+            <source media="(max-width: 900px) and (orientation: portrait)" src="assets/video/home/hero_rt-m.mp4" type="video/mp4">
+            <source src="assets/video/home/hero_rt.mp4" type="video/mp4">
           </video>
-          <video muted playsinline preload="none" data-full="" poster="assets/img/home/hero_jet.jpg" aria-label="Private Jet Configurator: hotspots, landing gear, engines and paint swapped live in Unreal Engine">
-            <source media="(max-width: 900px) and (orientation: portrait)" src="assets/video/home/hero_jet-m.mp4" type="video/mp4">
-            <source media="(max-width: 900px)" src="assets/video/vr/jet_conf-m.mp4" type="video/mp4">
-            <source src="assets/video/vr/jet_conf.mp4" type="video/mp4">
+          <video data-full="" muted playsinline preload="none" poster="assets/img/home/hero_boats.jpg" aria-label="Making of: yachts and a private jet, from the 3ds Max viewport to Spark AI renders in motion">
+            <source media="(max-width: 900px) and (orientation: portrait)" src="assets/video/home/hero_boats-m.mp4" type="video/mp4">
+            <source src="assets/video/home/hero_boats.mp4" type="video/mp4">
           </video>
-          <video muted playsinline preload="none" poster="assets/img/home/hero_car.jpg" aria-label="Car Configurator: doors open and paint swapped in real time">
-            <source media="(max-width: 900px) and (orientation: portrait)" src="assets/video/home/hero_car-m.mp4" type="video/mp4">
-            <source src="assets/video/home/hero_car.mp4" type="video/mp4">
-          </video>
-          <video muted playsinline preload="none" poster="assets/img/home/hero_arch.jpg" aria-label="ArchViz Configurator: a living room furnished and lit in real time">
+          <video data-full="" muted playsinline preload="none" poster="assets/img/home/hero_arch.jpg" aria-label="ArchViz: a penthouse terrace goes from the 3ds Max viewport to daylight, furnished and dusk renders">
             <source media="(max-width: 900px) and (orientation: portrait)" src="assets/video/home/hero_arch-m.mp4" type="video/mp4">
             <source src="assets/video/home/hero_arch.mp4" type="video/mp4">
           </video>
-          <video muted playsinline preload="none" poster="assets/img/home/hero_spark.jpg" aria-label="Spark AI: a 3ds Max viewport turns into a photoreal render">
-            <source media="(max-width: 900px) and (orientation: portrait)" src="assets/video/home/hero_spark-m.mp4" type="video/mp4">
-            <source src="assets/video/home/hero_spark.mp4" type="video/mp4">
+          <video muted playsinline preload="none" poster="assets/img/home/hero_ai.jpg" aria-label="AI Generative: archviz image-to-video reel">
+            <source media="(max-width: 900px) and (orientation: portrait)" src="assets/video/home/hero_ai-m.mp4" type="video/mp4">
+            <source src="assets/video/home/hero_ai.mp4" type="video/mp4">
           </video>
         </div>
         <p class="hero-hud">
           <span class="tag" data-hud-tag="">Real-time capture</span>
-          <a class="sec-more" data-hud-link="" href="vr-realtime.html#galYacht">Case study →</a>
+          <a class="sec-more" data-hud-link="" href="vr-realtime.html#configurators">Case study →</a>
         </p>
         <div class="hero-copy">
           <p class="eyebrow">Juscelio Schmidt · Real-time 3D developer · Curitiba, Brazil</p>
@@ -115,30 +109,25 @@
           </div>
         </div>
         <div class="hero-ch" role="group" aria-label="Choose a project">
-          <button type="button" aria-pressed="true" data-href="vr-realtime.html#galYacht">
+          <button type="button" aria-pressed="true" data-href="vr-realtime.html#configurators">
             <span hidden data-tag="">Real-time capture</span>
-            <b>Yacht Configurator</b>
-            <small>UE 5.7 · C++ · VR</small>
+            <b>Real-time configurators</b>
+            <small>Yacht · Jet · Car · ArchViz</small>
           </button>
-          <button type="button" aria-pressed="false" data-href="vr-realtime.html#galJet">
-            <span hidden data-tag="">Real-time capture</span>
-            <b>Private Jet Configurator</b>
-            <small>Unreal Engine · Exterior · Cabin</small>
-          </button>
-          <button type="button" aria-pressed="false" data-href="vr-realtime.html#galCar">
-            <span hidden data-tag="">Real-time capture</span>
-            <b>Car Configurator</b>
-            <small>Unreal Engine · C++</small>
-          </button>
-          <button type="button" aria-pressed="false" data-href="vr-realtime.html#galArchConf">
-            <span hidden data-tag="">Real-time capture</span>
-            <b>ArchViz Configurator</b>
-            <small>UE 5 · Walk · Orbit</small>
+          <button type="button" aria-pressed="false" data-kind="tag-code" data-href="making-of.html">
+            <span hidden data-tag="">Tool · viewport to render</span>
+            <b>Yachts &amp; jets</b>
+            <small>Making of · viewport → AI render</small>
           </button>
           <button type="button" aria-pressed="false" data-kind="tag-code" data-href="vr-realtime.html#galSpark">
             <span hidden data-tag="">Tool · viewport to render</span>
-            <b>Spark AI</b>
-            <small>Python · 3ds Max</small>
+            <b>ArchViz</b>
+            <small>Viewport → daylight → dusk</small>
+          </button>
+          <button type="button" aria-pressed="false" data-kind="tag-render" data-href="ai-generative.html">
+            <span hidden data-tag="">AI pipeline</span>
+            <b>AI Generative</b>
+            <small>ComfyUI · Image-to-video</small>
           </button>
         </div>
       </section>
