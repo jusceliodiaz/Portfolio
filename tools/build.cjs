@@ -41,8 +41,8 @@ const PERSON = (lang) => ({
   image: `${SITE}/assets/img/og/og-home.jpg`,
   jobTitle:
     lang === 'de'
-      ? 'Echtzeit-3D-Entwickler | Unreal Engine Technical Artist'
-      : 'Real-time 3D Developer | Unreal Engine Technical Artist',
+      ? '3D Technical Artist | Echtzeit & Unreal Engine'
+      : '3D Technical Artist | Real-time & Unreal Engine',
   address: { '@type': 'PostalAddress', addressLocality: 'Curitiba', addressRegion: 'PR', addressCountry: 'BR' },
   knowsLanguage: ['pt', 'en', 'de'],
   knowsAbout: [

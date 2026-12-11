@@ -880,5 +880,12 @@
   "13 renders": "13 Renderings",
   "8 renders": "8 Renderings",
   "9 clips": "9 Clips",
-  "Private jet": "Privatjet"
+  "Private jet": "Privatjet",
+  "3D Technical Artist · Real-time": "3D Technical Artist · Echtzeit",
+  "Juscelio Schmidt <span>3D Technical Artist · Real-time</span>": "Juscelio Schmidt <span>3D Technical Artist · Echtzeit</span>",
+  "Remote now · ready to relocate to Germany or elsewhere in the EU · previously based in Berlin (2022–2024)": "Ab sofort remote · bereit für einen Umzug nach Deutschland oder in ein anderes EU-Land · zuvor in Berlin (2022–2024)",
+  "Juscelio Schmidt, 3D Technical Artist focused on real-time: Unreal Engine configurators, VR and pipeline tools in C++ and Python, rendered to a photoreal finish. Based in Curitiba, Brazil, open to relocation within Europe.": "Juscelio Schmidt, 3D Technical Artist mit Fokus auf Echtzeit: Unreal-Engine-Konfiguratoren, VR und Pipeline-Tools in C++ und Python, fotorealistisch gerendert. Wohnhaft in Curitiba, Brasilien, offen für einen Umzug innerhalb Europas.",
+  "Curriculum vitae of Juscelio Schmidt — 3D Technical Artist focused on real-time: Unreal Engine configurators, VR and pipeline tools for architecture, automotive and interactive media.": "Lebenslauf von Juscelio Schmidt — 3D Technical Artist mit Fokus auf Echtzeit: Unreal-Engine-Konfiguratoren, VR und Pipeline-Tools für Architektur, Automotive und interaktive Medien.",
+  "3D Technical Artist focused on real-time — Unreal Engine configurators, VR and pipeline tools for architecture, automotive and interactive media, <em>with the performance work that keeps it fast.</em>": "3D Technical Artist mit Fokus auf Echtzeit — Unreal-Engine-Konfiguratoren, VR und Pipeline-Tools für Architektur, Automotive und interaktive Medien, <em>mit der Performance-Arbeit, die alles schnell hält.</em>",
+  "3D Technical Artist, focused on real-time and Unreal Engine. <span> I take a product from the first model to a shipped configurator: C++ and Blueprints, UI, lighting, look development and the profiling that keeps it at frame rate. </span>": "3D Technical Artist mit Fokus auf Echtzeit und Unreal Engine. <span> Ich bringe ein Produkt vom ersten Modell bis zum fertigen Konfigurator: C++ und Blueprints, UI, Licht, Look Development und das Profiling, das die Framerate hält. </span>"
 }

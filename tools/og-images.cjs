@@ -14,7 +14,7 @@ const H = 630;
 const img = (p) => path.join(ROOT, 'assets/img', p);
 
 const IMAGES = [
-  { name: 'og-home', src: 'home/hero2.jpg', sub: 'Real-time 3D · Unreal Engine · Curitiba, Brazil' },
+  { name: 'og-home', src: 'home/hero2.jpg', sub: '3D Technical Artist · Real-time · Curitiba, Brazil' },
   { name: 'og-automotive', src: 'automotive/6.jpg', sub: 'Automotive', pos: 'right' },
   { name: 'og-archviz', src: 'archviz/render_001.jpg', sub: 'Archviz' },
   { name: 'og-vr-realtime', src: 'vr/showreel.jpg', sub: 'VR | Real-time · Unreal Engine' },
