@@ -1,22 +1,22 @@
 # Juscelio Schmidt — Portfolio
 
-Live: https://www.schmidtjd.com (German: https://www.schmidtjd.com/de/)
+Live: https://www.schmidtjd.com (Spanish: https://www.schmidtjd.com/es/)
 
 Static site: plain HTML, CSS and JavaScript, no framework. **Open `index.html` in a browser.**
-Node is only needed for `npm run build` (SEO tags, German pages, sitemap) and the formatter.
+Node is only needed for `npm run build` (SEO tags, Spanish pages, sitemap) and the formatter.
 
 ## Languages
 
 English pages live in the root and are the source of truth. `npm run build` regenerates:
 
-- `de/*.html` — German pages, translated with `i18n/de.json` (an English string missing from the
+- `es/*.html` — Spanish pages, translated with `i18n/es.json` (an English string missing from the
   dictionary stays in English, so add new strings there when you change copy);
-- the SEO block in every page's `<head>`: canonical, `hreflang` en/de/x-default, Open Graph, Twitter card,
+- the SEO block in every page's `<head>`: canonical, `hreflang` en/es/x-default, Open Graph, Twitter card,
   Curitiba (BR-PR) geo tags and JSON-LD (Person) on home and CV;
-- `sitemap.xml` with en/de alternates.
+- `sitemap.xml` with en/es alternates.
 
 Each page has an **EN / DE** switch (`a[data-lang-switch]`); the build points it at the same page in the other language.
-Never edit `de/` by hand — it is overwritten.
+Never edit `es/` by hand — it is overwritten.
 
 ## Share images
 
@@ -78,7 +78,7 @@ When you replace a file but keep its name, add `?v=N` to its URL in the HTML so 
 
 | Command          | What it does                                      |
 | ---------------- | ------------------------------------------------- |
-| `npm run build`  | SEO tags, German pages, sitemap (run after edits) |
+| `npm run build`  | SEO tags, Spanish pages, sitemap (run after edits) |
 | `npm run og`     | Regenerates the social share images               |
 | `npm run dev`    | Serves the site on port 8000                      |
 | `npm run format` | Formats every file with Prettier                  |

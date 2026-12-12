@@ -44,7 +44,17 @@
     },
     {
       "source": "/de/projects.html",
-      "destination": "/de/",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/de",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/de/:path*",
+      "destination": "/es/:path*",
       "permanent": true
     }
   ]

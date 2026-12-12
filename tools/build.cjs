@@ -1,14 +1,14 @@
 /**
- * Site build: SEO head on every page, German pages in /de/, sitemap.xml.
+ * Site build: SEO head on every page, Spanish pages in /es/, sitemap.xml.
  *
  *   npm run build
  *
  * The English pages in the project root are the source of truth. This script:
  *  1. rewrites the SEO block of each English page (canonical, hreflang, Open Graph, Twitter, geo, JSON-LD);
- *  2. generates de/<page>.html from it, translating with i18n/de.json (missing strings stay English)
+ *  2. generates es/<page>.html from it, translating with i18n/es.json (missing strings stay English)
  *     and pointing asset paths one level up;
- *  3. writes sitemap.xml with en/de alternates.
- * Edit the English page (and add new strings to i18n/de.json), then run the build again.
+ *  3. writes sitemap.xml with en/es alternates.
+ * Edit the English page (and add new strings to i18n/es.json), then run the build again.
  */
 const fs = require('fs');
 const path = require('path');
@@ -16,7 +16,7 @@ const { parseHTML } = require('linkedom');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.schmidtjd.com';
-const DE = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/de.json'), 'utf8'));
+const DE = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/es.json'), 'utf8'));
 
 // page → social image (assets/img/og/*.jpg, 1200×630, made by tools/og-images.cjs)
 const PAGES = {
@@ -31,7 +31,7 @@ const PAGES = {
   privacy: 'og-home',
 };
 const urlOf = (page, lang) =>
-  `${SITE}/${lang === 'de' ? 'de/' : ''}${page === 'index' ? '' : page + '.html'}`;
+  `${SITE}/${lang === 'es' ? 'es/' : ''}${page === 'index' ? '' : page + '.html'}`;
 
 const PERSON = (lang) => ({
   '@context': 'https://schema.org',
@@ -40,11 +40,11 @@ const PERSON = (lang) => ({
   url: urlOf('index', lang),
   image: `${SITE}/assets/img/og/og-home.jpg`,
   jobTitle:
-    lang === 'de'
-      ? '3D Technical Artist | Echtzeit & Unreal Engine'
+    lang === 'es'
+      ? '3D Technical Artist | Tiempo real y Unreal Engine'
       : '3D Technical Artist | Real-time & Unreal Engine',
   address: { '@type': 'PostalAddress', addressLocality: 'Curitiba', addressRegion: 'PR', addressCountry: 'BR' },
-  knowsLanguage: ['pt', 'en', 'de'],
+  knowsLanguage: ['pt', 'en', 'de', 'es'],
   knowsAbout: [
     'Unreal Engine',
     'Architectural visualization',
@@ -59,11 +59,12 @@ const PERSON = (lang) => ({
 });
 
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
-// strings with no German entry stay English; `npm run build -- --missing` lists them
+// strings with no Spanish entry stay English; `npm run build -- --missing` lists them
 const MISSING = new Set();
+const USED = new Set();
 const tr = (s) => {
   const k = norm(s);
-  if (k in DE) return DE[k];
+  if (k in DE) { USED.add(k); return DE[k]; }
   if (/[A-Za-z]{3}/.test(k) && !/^(https?:|mailto:)/.test(k)) MISSING.add(k);
   return null;
 };
@@ -88,12 +89,12 @@ function seoHead(document, page, lang) {
   const tags = [
     `<link rel="canonical" href="${url}" />`,
     `<link rel="alternate" hreflang="en" href="${urlOf(page, 'en')}" />`,
-    `<link rel="alternate" hreflang="de" href="${urlOf(page, 'de')}" />`,
+    `<link rel="alternate" hreflang="es" href="${urlOf(page, 'es')}" />`,
     `<link rel="alternate" hreflang="x-default" href="${urlOf(page, 'en')}" />`,
     `<meta property="og:type" content="${page === 'cv' ? 'profile' : 'website'}" />`,
     `<meta property="og:site_name" content="Juscelio Schmidt" />`,
-    `<meta property="og:locale" content="${lang === 'de' ? 'de_DE' : 'en_GB'}" />`,
-    `<meta property="og:locale:alternate" content="${lang === 'de' ? 'en_GB' : 'de_DE'}" />`,
+    `<meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}" />`,
+    `<meta property="og:locale:alternate" content="${lang === 'es' ? 'en_GB' : 'es_ES'}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${desc}" />`,
@@ -164,7 +165,7 @@ function translateAttrs(root) {
   );
 }
 
-// assets live one level up from /de/; page links stay relative (de/ ↔ de/)
+// assets live one level up from /es/; page links stay relative (es/ ↔ es/)
 const up = (v) => (/^(assets\/|favicon\.svg)/.test(v) ? '../' + v : v);
 function relocate(root) {
   root.querySelectorAll('style').forEach((st) => {
@@ -187,25 +188,25 @@ function relocate(root) {
   );
 }
 
-// The language control (nav[data-lang-switch]) always shows both languages: EN | DE.
+// The language control (nav[data-lang-switch]) always shows both languages: EN | ES.
 // The current one is marked aria-current; each link points at the same page in that language.
 const GLOBE =
   '<svg class="lang-globe" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm83.13,96H179.56a144.3,144.3,0,0,0-21.35-66.36A84.22,84.22,0,0,1,211.13,116ZM128,207c-9.36-10.81-24.46-33.13-27.45-67h54.94a119.74,119.74,0,0,1-17.11,52.77A108.61,108.61,0,0,1,128,207Zm-27.45-91a119.74,119.74,0,0,1,17.11-52.77A108.61,108.61,0,0,1,128,49c9.36,10.81,24.46,33.13,27.45,67ZM97.79,49.64A144.3,144.3,0,0,0,76.44,116H44.87A84.22,84.22,0,0,1,97.79,49.64ZM44.87,140H76.44a144.3,144.3,0,0,0,21.35,66.36A84.22,84.22,0,0,1,44.87,140Zm113.34,66.36A144.3,144.3,0,0,0,179.56,140h31.57A84.22,84.22,0,0,1,158.21,206.36Z"/></svg>';
 function langSwitch(document, page, lang) {
   const href = (target) =>
-    target === lang ? `${page}.html` : target === 'de' ? `de/${page}.html` : `../${page}.html`;
+    target === lang ? `${page}.html` : target === 'es' ? `es/${page}.html` : `../${page}.html`;
   const link = (target, name) =>
     `<a href="${href(target)}" hreflang="${target}" lang="${target}" title="${name}"` +
     (target === lang ? ' aria-current="true"' : '') +
     `><span class="visually-hidden">${name}</span><span aria-hidden="true">${target.toUpperCase()}</span></a>`;
   document.querySelectorAll('nav[data-lang-switch]').forEach((nav) => {
-    nav.setAttribute('aria-label', lang === 'de' ? 'Sprache' : 'Language');
-    nav.innerHTML = GLOBE + link('en', 'English') + link('de', 'Deutsch');
+    nav.setAttribute('aria-label', lang === 'es' ? 'Idioma' : 'Language');
+    nav.innerHTML = GLOBE + link('en', 'English') + link('es', 'Español');
   });
 }
 
 /* ---------- run ---------- */
-fs.mkdirSync(path.join(ROOT, 'de'), { recursive: true });
+fs.mkdirSync(path.join(ROOT, 'es'), { recursive: true });
 let missing = new Set();
 for (const page of Object.keys(PAGES)) {
   const file = path.join(ROOT, page + '.html');
@@ -218,9 +219,9 @@ for (const page of Object.keys(PAGES)) {
   langSwitch(en, page, 'en');
   fs.writeFileSync(file, '<!doctype html>\n' + en.documentElement.outerHTML + '\n');
 
-  // German page
+  // Spanish page
   const de = parseHTML(src).document;
-  de.documentElement.setAttribute('lang', 'de');
+  de.documentElement.setAttribute('lang', 'es');
   const title = tr(de.title);
   if (title) de.title = title;
   const meta = de.querySelector('meta[name=description]');
@@ -236,10 +237,10 @@ for (const page of Object.keys(PAGES)) {
     relocate(box);
     t.innerHTML = box.innerHTML;
   });
-  seoHead(de, page, 'de');
-  langSwitch(de, page, 'de');
+  seoHead(de, page, 'es');
+  langSwitch(de, page, 'es');
   fs.writeFileSync(
-    path.join(ROOT, 'de', page + '.html'),
+    path.join(ROOT, 'es', page + '.html'),
     '<!doctype html>\n' + de.documentElement.outerHTML + '\n',
   );
 }
@@ -250,7 +251,7 @@ const entry = (page, lang) => `  <url>
     <loc>${urlOf(page, lang)}</loc>
     <lastmod>${today}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="${urlOf(page, 'en')}" />
-    <xhtml:link rel="alternate" hreflang="de" href="${urlOf(page, 'de')}" />
+    <xhtml:link rel="alternate" hreflang="es" href="${urlOf(page, 'es')}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(page, 'en')}" />
   </url>`;
 fs.writeFileSync(
@@ -258,14 +259,17 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${Object.keys(PAGES)
-  .flatMap((p) => [entry(p, 'en'), entry(p, 'de')])
+  .flatMap((p) => [entry(p, 'en'), entry(p, 'es')])
   .join('\n')}
 </urlset>
 `,
 );
 console.log('built', Object.keys(PAGES).length, 'pages × 2 languages + sitemap.xml');
+if (process.argv.includes('--dump')) {
+  fs.writeFileSync(path.join(ROOT, 'i18n/_used.json'), JSON.stringify({ used: [...USED], missing: [...MISSING] }, null, 1));
+}
 if (process.argv.includes('--missing')) {
   console.log(`
-${MISSING.size} strings without a German entry:`);
+${MISSING.size} strings without a Spanish entry:`);
   MISSING.forEach((k) => console.log(JSON.stringify(k)));
 }
