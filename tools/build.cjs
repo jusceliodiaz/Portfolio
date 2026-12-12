@@ -27,8 +27,6 @@ const PAGES = {
   'ai-generative': 'og-ai-generative',
   cv: 'og-cv',
   'making-of': 'og-making',
-  impressum: 'og-home',
-  privacy: 'og-home',
 };
 const urlOf = (page, lang) =>
   `${SITE}/${lang === 'es' ? 'es/' : ''}${page === 'index' ? '' : page + '.html'}`;

@@ -43,6 +43,26 @@
       "permanent": true
     },
     {
+      "source": "/es/privacy.html",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/es/impressum.html",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/impressum.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/de/projects.html",
       "destination": "/es/",
       "permanent": true

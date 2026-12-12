@@ -7,7 +7,7 @@
     "dev": "serve . -l 8000",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "node tools/build.cjs && prettier --write \"*.html\" \"de/*.html\"",
+    "build": "node tools/build.cjs && prettier --write \"*.html\" \"es/*.html\"",
     "og": "node tools/og-images.cjs"
   },
   "devDependencies": {
