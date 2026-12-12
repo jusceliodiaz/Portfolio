@@ -41,8 +41,8 @@ const PERSON = (lang) => ({
     lang === 'es'
       ? '3D Technical Artist | Tiempo real y Unreal Engine'
       : '3D Technical Artist | Real-time & Unreal Engine',
-  address: { '@type': 'PostalAddress', addressLocality: 'Curitiba', addressRegion: 'PR', addressCountry: 'BR' },
-  knowsLanguage: ['pt', 'en', 'de', 'es'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Vigo', addressRegion: 'Galicia', addressCountry: 'ES' },
+  knowsLanguage: ['pt', 'en', 'es'],
   knowsAbout: [
     'Unreal Engine',
     'Architectural visualization',
@@ -104,8 +104,8 @@ function seoHead(document, page, lang) {
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${desc}" />`,
     `<meta name="twitter:image" content="${img}" />`,
-    `<meta name="geo.region" content="BR-PR" />`,
-    `<meta name="geo.placename" content="Curitiba" />`,
+    `<meta name="geo.region" content="ES-GA" />`,
+    `<meta name="geo.placename" content="Vigo" />`,
   ];
   if (page === 'index' || page === 'cv')
     tags.push(`<script type="application/ld+json">${JSON.stringify(PERSON(lang))}</script>`);
