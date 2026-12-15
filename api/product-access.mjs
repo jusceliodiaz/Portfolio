@@ -36,6 +36,16 @@ async function inviteFor(email, secret) {
   return (await sign('invite:' + email.trim().toLowerCase(), secret)).slice(0, 22);
 }
 
+// Links already sent without an invite (?name=…&email=…): the email itself opens the gate.
+// Stored as SHA-256, so the address is not written in the repo. Remove a line to close that link.
+const LEGACY_EMAILS = new Set([
+  '142d93768dc7f7c93ba74d5463cf01b9b8cc802282f1dd4275e7e4e95113d140', // link sent 2026-12-15
+]);
+async function legacyEmail(email) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
+  return LEGACY_EMAILS.has([...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join(''));
+}
+
 // Compare digests, so the time taken does not depend on how much of the code matched
 async function sameCode(a, b) {
   const h = async (s) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
@@ -80,7 +90,8 @@ export async function POST(request) {
   const company = validEmail ? email.split('@')[1] : '';
   const code = String(form.get('code') || '');
   const invite = String(form.get('i') || '');
-  const invited = validEmail && invite === (await inviteFor(email, PRODUCT_SECRET));
+  const invited =
+    validEmail && (invite === (await inviteFor(email, PRODUCT_SECRET)) || (await legacyEmail(email)));
   const ok = Boolean(name && invited) && (await sameCode(code, PRODUCT_PASSWORD));
 
   console.log(

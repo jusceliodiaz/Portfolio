@@ -71,6 +71,16 @@ async function inviteFor(email, secret) {
   return bytesToB64url(new Uint8Array(sig)).slice(0, 22);
 }
 
+// Links already sent without an invite (?name=…&email=…): the email itself opens the gate.
+// Stored as SHA-256, so the address is not written in the repo. Remove a line to close that link.
+const LEGACY_EMAILS = new Set([
+  '142d93768dc7f7c93ba74d5463cf01b9b8cc802282f1dd4275e7e4e95113d140', // link sent 2026-12-15
+]);
+async function legacyEmail(email) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
+  return LEGACY_EMAILS.has([...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join(''));
+}
+
 const notFound = () =>
   new Response(
     '<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font:16px system-ui;padding:40px">Not found.</p>',
@@ -98,6 +108,7 @@ export default async function middleware(request) {
     const email = url.searchParams.get('email') || '';
     const invite = url.searchParams.get('i') || '';
     if (email && invite && invite === (await inviteFor(email, secret))) return;
+    if (email && (await legacyEmail(email))) return;
     return notFound();
   }
 
