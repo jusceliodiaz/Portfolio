@@ -12,7 +12,8 @@
  *
  * Local `npm run dev` (serve) does not run middleware: the page opens without the gate there.
  */
-export const config = { matcher: ['/product', '/product/:path*'] };
+// Node.js runtime: same environment variables as the API function (Edge did not see PRODUCT_SECRET)
+export const config = { matcher: ['/product', '/product/:path*'], runtime: 'nodejs' };
 
 // Gate switch: false = /product/ is open to anyone with the link (no login screen).
 // Set to true (and redeploy) to require the personal link and the access code again.
@@ -102,15 +103,16 @@ export default async function middleware(request) {
     return;
   }
   const secret = process.env.PRODUCT_SECRET;
-  if (!secret) return notFound();
 
   if (url.pathname === GATE) {
     const email = url.searchParams.get('email') || '';
     const invite = url.searchParams.get('i') || '';
-    if (email && invite && invite === (await inviteFor(email, secret))) return;
+    // The link already sent opens the gate even if the secret is missing; the API still checks the code
     if (email && (await legacyEmail(email))) return;
+    if (secret && email && invite && invite === (await inviteFor(email, secret))) return;
     return notFound();
   }
+  if (!secret) return notFound();
 
   const cookie = request.headers.get('cookie') || '';
   const token = cookie.match(/(?:^|;\s*)pa=([^;]+)/)?.[1];
