@@ -68,10 +68,24 @@
   if (reduce) vids.forEach((v) => (v.controls = true));
   else {
     const io = new IntersectionObserver(
-      (es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())),
+      (es) =>
+        es.forEach((e) =>
+          e.isIntersecting ? !e.target.dataset.held && e.target.play().catch(() => {}) : e.target.pause(),
+        ),
       { threshold: 0.35 },
     );
-    vids.forEach((v) => io.observe(v));
+    vids.forEach((v) => {
+      io.observe(v);
+      // Click (or Enter) pauses / resumes, so looping motion can be stopped
+      v.tabIndex = 0;
+      v.setAttribute('aria-label', 'Video, click to pause or play');
+      const toggle = () => (v.paused ? v.play().catch(() => {}) : (v.pause(), (v.dataset.held = '1')));
+      v.addEventListener('click', toggle);
+      v.addEventListener(
+        'keydown',
+        (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle()),
+      );
+    });
   }
 })();
 
@@ -144,13 +158,17 @@
   };
 
   let visible = false;
+  let hover = false;
   new IntersectionObserver((es) => (visible = es[0].isIntersecting), { threshold: 0.3 }).observe(root);
+  // Pause the rotation while the pointer or keyboard focus is on it
+  root.addEventListener('pointerenter', () => (hover = true));
+  root.addEventListener('pointerleave', () => (hover = false));
 
   (async () => {
     let i = 0;
     let first = true;
     for (;;) {
-      while (!visible) await wait(400);
+      while (!visible || hover) await wait(400);
       if (first) {
         first = false;
         await wait(3500);
@@ -169,4 +187,16 @@
       await wait(reduce ? 6000 : 3800);
     }
   })();
+})();
+
+// Hero reel: duplicate the images once so the scroll loops without a gap
+(() => {
+  const track = document.querySelector('.reel-track');
+  if (!track) return;
+  [...track.children].forEach((img) => {
+    const copy = img.cloneNode(true);
+    copy.alt = '';
+    copy.setAttribute('aria-hidden', 'true');
+    track.appendChild(copy);
+  });
 })();
