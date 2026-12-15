@@ -18,6 +18,19 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/product/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, max-age=3600"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -31,6 +44,11 @@
       ],
       "destination": "https://www.schmidtjd.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/product/",
+      "permanent": false
     },
     {
       "source": "/yacht",

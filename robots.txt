@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /product/
 
 Sitemap: https://www.schmidtjd.com/sitemap.xml
