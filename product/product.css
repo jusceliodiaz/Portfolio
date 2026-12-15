@@ -876,3 +876,91 @@ video[data-autoplay] {
 .reel img {
   height: clamp(180px, 20vw, 320px);
 }
+
+/* Leather goods: scanner overlay on the first motion clip */
+.scan {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r);
+}
+.scan-box {
+  position: absolute;
+  left: 21.5%;
+  top: 16%;
+  width: 52%;
+  height: 67%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scan-c {
+  position: absolute;
+  width: 7%;
+  aspect-ratio: 1;
+  border: 2px solid var(--render-on-dark);
+  filter: drop-shadow(0 0 6px rgba(232, 176, 74, 0.6));
+}
+.scan-c.tl { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.scan-c.tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.scan-c.bl { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.scan-c.br { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.scan-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(232, 176, 74, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 176, 74, 0.16) 1px, transparent 1px);
+  background-size: 4% 6%;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 80%, transparent 100%);
+  animation: scan-grid 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  mix-blend-mode: screen;
+}
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22%;
+  transform: translateY(-100%);
+  background: linear-gradient(to bottom, transparent, rgba(232, 176, 74, 0.08) 60%, rgba(232, 176, 74, 0.35) 97%, #ffe2a6 100%);
+  border-bottom: 2px solid #ffd27a;
+  box-shadow: 0 6px 18px rgba(255, 196, 90, 0.55);
+  mix-blend-mode: screen;
+  animation: scan-beam 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes scan-beam {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(355%); }
+}
+@keyframes scan-grid {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.scan-label {
+  position: absolute;
+  left: 21.5%;
+  top: calc(16% - 2.2em);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font: 500 clamp(9px, 0.75vw, 12px) / 1 "Geist Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--render-on-dark);
+  pointer-events: none;
+}
+.scan-label b {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: scan-dot 1s steps(2) infinite;
+}
+@keyframes scan-dot {
+  50% { opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-beam, .scan-grid, .scan-label b { animation: none; }
+  .scan-beam { display: none; }
+  .scan-grid { clip-path: none; }
+}

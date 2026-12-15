@@ -361,19 +361,25 @@
 
         <p class="sub-h"><span class="tag">Motion</span></p>
         <div class="grid grid-video">
-          <figure>
+          <figure class="scan">
             <video
               muted
               loop
               playsinline
               preload="none"
-              poster="/product/video/bag_001.jpg"
+              poster="/product/video/bag_001.jpg?v=2"
               data-autoplay=""
               width="1920"
               height="1080"
             >
-              <source src="/product/video/bag_001.mp4" type="video/mp4" />
+              <source src="/product/video/bag_001.mp4?v=2" type="video/mp4" />
             </video>
+            <div class="scan-box" aria-hidden="true">
+              <i class="scan-c tl"></i><i class="scan-c tr"></i><i class="scan-c bl"></i><i class="scan-c br"></i>
+              <span class="scan-grid"></span>
+              <span class="scan-beam"></span>
+            </div>
+            <span class="scan-label" aria-hidden="true"><b></b>Scanning geometry</span>
           </figure>
           <figure>
             <video
