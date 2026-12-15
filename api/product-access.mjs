@@ -1,7 +1,7 @@
 /**
  * POST /api/product-access — the gate form of /product/access.html posts here.
  *
- * Checks the access code, then sets:
+ * Checks the personal-link invite (it must match the email) and the access code, then sets:
  *   pa  HttpOnly signed cookie that middleware.js verifies on every /product/ request
  *   pv  readable cookie with name and email domain, so the presentation can greet the visitor
  * Each attempt (granted or not) is written to the function log: Vercel → Project → Logs,
@@ -29,6 +29,11 @@ async function sign(payload, secret) {
   );
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload));
   return bytesToB64url(new Uint8Array(sig));
+}
+
+// Same invite as middleware.js: HMAC of the email, first 22 chars
+async function inviteFor(email, secret) {
+  return (await sign('invite:' + email.trim().toLowerCase(), secret)).slice(0, 22);
 }
 
 // Compare digests, so the time taken does not depend on how much of the code matched
@@ -74,7 +79,9 @@ export async function POST(request) {
   // Company shown in the greeting: the email domain (marketer.com)
   const company = validEmail ? email.split('@')[1] : '';
   const code = String(form.get('code') || '');
-  const ok = Boolean(name && validEmail) && (await sameCode(code, PRODUCT_PASSWORD));
+  const invite = String(form.get('i') || '');
+  const invited = validEmail && invite === (await inviteFor(email, PRODUCT_SECRET));
+  const ok = Boolean(name && invited) && (await sameCode(code, PRODUCT_PASSWORD));
 
   console.log(
     JSON.stringify({
@@ -82,16 +89,17 @@ export async function POST(request) {
       granted: ok,
       name,
       email,
+      invited,
       at: new Date().toISOString(),
       country: request.headers.get('x-vercel-ip-country') || '',
       ua: (request.headers.get('user-agent') || '').slice(0, 160),
     }),
   );
 
-  if (!ok) return back(request, '?' + new URLSearchParams({ e: '1', name, email }));
+  if (!ok) return back(request, '?' + new URLSearchParams({ e: '1', i: invite, name, email }));
 
   const exp = Date.now() + DAYS * 864e5;
-  const payload = bytesToB64url(new TextEncoder().encode(JSON.stringify({ n: name, e: email, exp })));
+  const payload = bytesToB64url(new TextEncoder().encode(JSON.stringify({ v: 2, n: name, e: email, exp })));
   const token = `${payload}.${await sign(payload, PRODUCT_SECRET)}`;
   const age = DAYS * 86400;
 

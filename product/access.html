@@ -175,6 +175,7 @@
         This presentation was prepared for one client. Enter your details and the access code from my email.
       </p>
       <form method="post" action="/api/product-access">
+        <input type="hidden" name="i" />
         <p class="err" id="err" role="alert"></p>
         <label>
           Name
@@ -182,7 +183,7 @@
         </label>
         <label>
           Email
-          <input name="email" type="email" autocomplete="email" required maxlength="120" />
+          <input name="email" type="email" autocomplete="email" required maxlength="120" readonly />
         </label>
         <label>
           Access code
@@ -203,6 +204,8 @@
         if (v) document.querySelector('input[name="' + k + '"]').value = v.slice(0, 120);
       }
       if (q.get('name') && q.get('email')) document.querySelector('input[name="code"]').focus();
+      // The invite in the personal link travels with the form
+      document.querySelector('input[name="i"]').value = q.get('i') || '';
       const e = q.get('e');
       if (e) {
         const el = document.getElementById('err');

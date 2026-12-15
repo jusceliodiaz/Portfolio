@@ -25,10 +25,24 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
-        },
+        }
+      ]
+    },
+    {
+      "source": "/product/(img|video)/(.*)",
+      "headers": [
         {
           "key": "Cache-Control",
           "value": "private, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/product/((?!img/|video/).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache"
         }
       ]
     }

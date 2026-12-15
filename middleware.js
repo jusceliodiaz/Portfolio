@@ -1,9 +1,11 @@
 /**
  * Vercel Routing Middleware: guards the private product presentation (/product/).
  *
- * Every request under /product/ (page, css, js, images) needs a valid signed cookie,
- * set by api/product-access.mjs after the visitor enters name, company and the access
- * code. Without it the visitor is sent to the public gate, /product/access.html.
+ * Only the client's personal link opens anything here. The link carries an invite
+ * (?i=…&email=…) signed for that one email; /product/access.html answers 404 without it.
+ * After the access code is entered, api/product-access.mjs sets a signed cookie, and every
+ * other request under /product/ (page, css, js, images) needs that cookie, or it is a 404.
+ * Make a new link with: node tools/product-invite.cjs <email> "<name>" (needs PRODUCT_SECRET).
  *
  * Env (Vercel → Project → Settings → Environment Variables):
  *   PRODUCT_SECRET    long random string used to sign the cookie (fails closed if missing)
@@ -13,10 +15,12 @@
 export const config = { matcher: ['/product', '/product/:path*'] };
 
 // Gate switch: false = /product/ is open to anyone with the link (no login screen).
-// Set to true (and redeploy) to require name, company and access code again.
+// Set to true (and redeploy) to require the personal link and the access code again.
 const GATE_ON = true;
 
-const PUBLIC = new Set(['/product/access.html']);
+const GATE = '/product/access.html';
+// Bump to sign everyone out (cookies issued with another version stop working)
+const COOKIE_V = 2;
 
 const b64urlToBytes = (s) => {
   const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
@@ -38,11 +42,47 @@ async function validToken(token, secret) {
     const ok = await crypto.subtle.verify('HMAC', key, b64urlToBytes(sig), new TextEncoder().encode(payload));
     if (!ok) return false;
     const data = JSON.parse(new TextDecoder().decode(b64urlToBytes(payload)));
-    return typeof data.exp === 'number' && data.exp > Date.now();
+    return data.v === COOKIE_V && typeof data.exp === 'number' && data.exp > Date.now();
   } catch {
     return false;
   }
 }
+
+const bytesToB64url = (bytes) =>
+  btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+
+// Invite in the personal link: HMAC of the email, so a link only works for the email it was made for
+async function inviteFor(email, secret) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const sig = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    new TextEncoder().encode('invite:' + email.trim().toLowerCase()),
+  );
+  return bytesToB64url(new Uint8Array(sig)).slice(0, 22);
+}
+
+const notFound = () =>
+  new Response(
+    '<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font:16px system-ui;padding:40px">Not found.</p>',
+    {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex',
+      },
+    },
+  );
 
 export default async function middleware(request) {
   const url = new URL(request.url);
@@ -51,15 +91,18 @@ export default async function middleware(request) {
     if (url.pathname === '/product/access.html') return Response.redirect(new URL('/product/', url), 302);
     return;
   }
-  if (PUBLIC.has(url.pathname)) return;
+  const secret = process.env.PRODUCT_SECRET;
+  if (!secret) return notFound();
+
+  if (url.pathname === GATE) {
+    const email = url.searchParams.get('email') || '';
+    const invite = url.searchParams.get('i') || '';
+    if (email && invite && invite === (await inviteFor(email, secret))) return;
+    return notFound();
+  }
 
   const cookie = request.headers.get('cookie') || '';
   const token = cookie.match(/(?:^|;\s*)pa=([^;]+)/)?.[1];
-  if (await validToken(token, process.env.PRODUCT_SECRET)) return;
-
-  // Assets get a plain 401; the page itself goes to the gate
-  if (/\.(webp|jpe?g|png|avif|mp4|css|js)$/i.test(url.pathname)) {
-    return new Response('Unauthorized', { status: 401, headers: { 'Cache-Control': 'no-store' } });
-  }
-  return Response.redirect(new URL('/product/access.html', url), 302);
+  if (await validToken(token, secret)) return;
+  return notFound();
 }
