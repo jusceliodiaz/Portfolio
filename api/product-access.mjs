@@ -3,7 +3,7 @@
  *
  * Checks the access code, then sets:
  *   pa  HttpOnly signed cookie that middleware.js verifies on every /product/ request
- *   pv  readable cookie with name and company, so the presentation can greet the visitor
+ *   pv  readable cookie with name and email domain, so the presentation can greet the visitor
  * Each attempt (granted or not) is written to the function log: Vercel → Project → Logs,
  * filter "product-access".
  *
@@ -69,26 +69,29 @@ export async function POST(request) {
     return back(request, '?e=1');
   }
   const name = clean(form.get('name'), 80);
-  const company = clean(form.get('company'), 80);
+  const email = clean(form.get('email'), 120).toLowerCase();
+  const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  // Company shown in the greeting: the email domain (marketer.com)
+  const company = validEmail ? email.split('@')[1] : '';
   const code = String(form.get('code') || '');
-  const ok = Boolean(name && company) && (await sameCode(code, PRODUCT_PASSWORD));
+  const ok = Boolean(name && validEmail) && (await sameCode(code, PRODUCT_PASSWORD));
 
   console.log(
     JSON.stringify({
       event: 'product-access',
       granted: ok,
       name,
-      company,
+      email,
       at: new Date().toISOString(),
       country: request.headers.get('x-vercel-ip-country') || '',
       ua: (request.headers.get('user-agent') || '').slice(0, 160),
     }),
   );
 
-  if (!ok) return back(request, '?e=1');
+  if (!ok) return back(request, '?' + new URLSearchParams({ e: '1', name, email }));
 
   const exp = Date.now() + DAYS * 864e5;
-  const payload = bytesToB64url(new TextEncoder().encode(JSON.stringify({ n: name, c: company, exp })));
+  const payload = bytesToB64url(new TextEncoder().encode(JSON.stringify({ n: name, e: email, exp })));
   const token = `${payload}.${await sign(payload, PRODUCT_SECRET)}`;
   const age = DAYS * 86400;
 

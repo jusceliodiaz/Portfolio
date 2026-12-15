@@ -1,6 +1,6 @@
 // Private product presentation: greeting, viewport/render comparison, lightbox, videos.
 (() => {
-  // "Prepared for <name> · <company>" from the pv cookie set by /api/product-access
+  // "Prepared for <name> · <email domain>" from the pv cookie set by /api/product-access
   try {
     const raw = document.cookie.match(/(?:^|;\s*)pv=([^;]+)/)?.[1];
     if (raw) {

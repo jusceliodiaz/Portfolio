@@ -181,8 +181,8 @@
           <input name="name" autocomplete="name" required maxlength="80" />
         </label>
         <label>
-          Company
-          <input name="company" autocomplete="organization" required maxlength="80" />
+          Email
+          <input name="email" type="email" autocomplete="email" required maxlength="120" />
         </label>
         <label>
           Access code
@@ -196,7 +196,14 @@
       <a href="mailto:hello@schmidtjd.com" style="color: inherit">hello@schmidtjd.com</a>
     </footer>
     <script>
-      const e = new URLSearchParams(location.search).get('e');
+      const q = new URLSearchParams(location.search);
+      // Personal link: ?name=…&email=… fills the form, so the client only types the access code
+      for (const k of ['name', 'email']) {
+        const v = q.get(k);
+        if (v) document.querySelector('input[name="' + k + '"]').value = v.slice(0, 120);
+      }
+      if (q.get('name') && q.get('email')) document.querySelector('input[name="code"]').focus();
+      const e = q.get('e');
       if (e) {
         const el = document.getElementById('err');
         el.textContent =
