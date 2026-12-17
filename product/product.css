@@ -964,3 +964,1140 @@ video[data-autoplay] {
   .scan-beam { display: none; }
   .scan-grid { clip-path: none; }
 }
+
+/* 00 Your product: info column beside the two films, four scenes, passes as a quiet footnote */
+.feature-top {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+.feature-info {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.feature-logo {
+  display: block;
+  width: clamp(200px, 18vw, 280px);
+  margin-bottom: clamp(8px, 2vw, 28px);
+  color: var(--paper);
+}
+.feature-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.feature-logo text {
+  fill: currentColor;
+  font-family: var(--sans);
+  font-weight: 300;
+}
+.feature-info h2 {
+  margin: 0;
+}
+.feature-note {
+  margin: 0;
+  max-width: 38ch;
+  color: var(--muted);
+}
+.feature-facts {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+.feature-facts div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.feature-facts dt {
+  font: 400 11px/1.6 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.feature-facts dd {
+  margin: 0;
+  font-size: 15px;
+}
+.feature-vids {
+  margin: 0;
+}
+.feature-vids video {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.feature-vids figcaption {
+  padding: 10px 2px 0;
+  color: var(--muted);
+}
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.passes {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.passes-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+.passes-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.pass-set-h {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.grid-passes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 0;
+}
+.grid-passes img {
+  border-radius: 3px;
+}
+.grid-passes figcaption {
+  padding: 6px 0 0;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+@media (max-width: 1100px) {
+  .passes-row {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+}
+@media (max-width: 900px) {
+  .feature-top {
+    grid-template-columns: 1fr;
+  }
+  .feature-info {
+    position: static;
+  }
+  .feature-vids,
+  .grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid-passes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Dazzle Dry: local render rig and per-film render time, above the films */
+.feature-films {
+  min-width: 0;
+}
+.render-rig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 0 0 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.render-rig ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.render-rig li {
+  padding: 5px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--paper);
+}
+.render-time {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin: 0 0 10px;
+}
+.render-time span {
+  font: 400 11px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.render-time b {
+  justify-self: end;
+  font: 300 clamp(22px, 2vw, 30px)/1 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--render);
+}
+.render-time em {
+  grid-column: 1 / -1;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+}
+.local-claim {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 100%;
+}
+.local-badge {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--bg);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.local-claim p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.local-claim strong {
+  font-weight: 500;
+  color: var(--paper);
+}
+/* Films: three per row, more wrap onto new rows */
+.feature-vids {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.render-time b {
+  font-size: clamp(20px, 1.6vw, 26px);
+}
+@media (max-width: 900px) {
+  .feature-vids {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Dazzle Dry: how the films are produced, locally */
+.feature-top {
+  grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
+}
+.render-time b {
+  white-space: nowrap;
+}
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  border-bottom: 1px solid var(--line);
+}
+.pipeline li {
+  counter-increment: step;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 4px 18px 16px 0;
+}
+.pipeline li + li {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.pipeline b {
+  font-weight: 500;
+  font-size: 15px;
+}
+.pipeline b::before {
+  content: counter(step, decimal-leading-zero);
+  margin-right: 8px;
+  font: 400 11px/1 var(--mono);
+  color: var(--render);
+}
+.pipeline span {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.cache-note {
+  margin: 0 0 18px;
+  padding-left: 12px;
+  border-left: 2px solid var(--render);
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 1280px) {
+  .pipeline {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pipeline li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 900px) {
+  .feature-top {
+    grid-template-columns: 1fr;
+  }
+}
+/* Films: stacked render stat, rows aligned across films via subgrid */
+.render-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.render-time b {
+  justify-self: auto;
+}
+.feature-vids figure {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 0;
+}
+/* Films: as many columns as fit (4 on a wide screen), new films wrap */
+.feature-vids {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+@media (max-width: 900px) {
+  .feature-vids {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Films fill the full width of their column: empty tracks collapse */
+.feature-vids {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+@media (max-width: 900px) {
+  .feature-vids {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Dazzle Dry: centred logo as the section title, films use the full width */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.feature-head {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.feature-head .feature-logo {
+  width: clamp(240px, 24vw, 380px);
+  margin: 0;
+}
+.feature-top {
+  display: block;
+}
+/* Local claim and specs centred under the logo */
+.render-rig {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.local-claim {
+  flex: none;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.render-rig ul {
+  justify-content: center;
+}
+/* Cache note centred on the page */
+.cache-note {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 22px;
+  text-align: center;
+}
+
+/* Lemme Skin: second client product, under Dazzle Dry */
+.feature-2 {
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.lemme-logo text {
+  font-weight: 300;
+}
+.lemme-logo .lm-a {
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 0;
+}
+.grid-clay {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 0;
+}
+.grid-5 img,
+.grid-clay img {
+  border-radius: 3px;
+}
+.grid-5 figcaption,
+.grid-clay figcaption {
+  padding: 6px 0 0;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.passes-clay {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+@media (max-width: 900px) {
+  .grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-clay {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Viewport row: 4 previews, kept smaller than the final renders */
+.grid-5 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 80%;
+}
+@media (max-width: 900px) {
+  .grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+/* Viewport (4) and clay (3) share one row: 7 equal thumbnails */
+.lemme-extra {
+  display: grid;
+  grid-template-columns: 4fr 3fr;
+  gap: clamp(20px, 2.4vw, 36px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.lemme-extra .passes {
+  margin-top: 0;
+}
+.lemme-extra .grid-5 {
+  max-width: none;
+}
+.lemme-extra .grid-clay {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (max-width: 1100px) {
+  .lemme-extra {
+    grid-template-columns: 1fr;
+  }
+}
+/* Lemme on tablet and phone: no orphan render, thumbnails stay secondary */
+@media (max-width: 900px) {
+  .feature-2 .grid-3 > figure:first-child {
+    grid-column: 1 / -1;
+  }
+  .lemme-extra .grid-5 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .lemme-extra .grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) and (min-width: 561px) {
+  .lemme-extra .grid-clay {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ===== Page organisation v3: client products first, earlier work secondary ===== */
+
+/* Intro: no reel, a short index of the two client products */
+.intro {
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+.intro h1 {
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+.intro-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  max-width: 880px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.intro-index a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  row-gap: 4px;
+  align-items: baseline;
+  padding: 18px 0 16px;
+  border-top: 1px solid var(--paper);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.intro-index span {
+  grid-row: span 2;
+  font: 400 12px/1 var(--mono);
+  color: var(--render);
+}
+.intro-index b {
+  font: 400 clamp(22px, 2.2vw, 30px)/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+.intro-index em {
+  font: 400 12px/1.4 var(--mono);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.intro-index a:hover,
+.intro-index a:focus-visible {
+  border-color: var(--render);
+  color: var(--render);
+}
+
+/* Client product sections: eyebrow above the centred logo */
+.feature-head {
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+/* Earlier work: a quieter band below the client products */
+.archive {
+  margin-top: clamp(64px, 9vw, 140px);
+  border-top: 1px solid var(--paper);
+}
+.archive-head {
+  padding: clamp(48px, 6vw, 88px) var(--gp) clamp(32px, 4vw, 56px);
+}
+.archive-head h2 {
+  margin: 14px 0 8px;
+  font-size: clamp(26px, 2.6vw, 38px);
+}
+.archive-head p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--muted);
+}
+.archive-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.archive-index a {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.archive-index a:hover,
+.archive-index a:focus-visible {
+  border-color: var(--render);
+  color: var(--render);
+}
+/* Secondary cases: smaller headings, tighter rhythm */
+.archive .case {
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+.archive .case h2 {
+  font-size: clamp(22px, 2.2vw, 32px);
+}
+.archive .case-n {
+  font-size: clamp(22px, 2.2vw, 32px);
+}
+.archive .endless h2 {
+  font-size: clamp(26px, 3vw, 44px);
+}
+/* "Why it works" removed: the 1000s line runs alone */
+.archive .scale-row {
+  grid-template-columns: 1fr;
+  max-width: 900px;
+}
+@media (max-width: 700px) {
+  .intro-index {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Client products: one continuous mosaic, no titles or captions between grids */
+.feature .sub-h,
+.feature .passes-h,
+.feature figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.feature .grid,
+.feature .lemme-extra {
+  gap: 0;
+  margin-top: 0;
+}
+.feature .passes,
+.feature .lemme-extra .passes,
+.feature .passes-clay,
+.feature .lemme-extra {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.feature .grid img,
+.feature .grid video {
+  border-radius: 0;
+}
+.feature .feature-vids {
+  margin-bottom: 0;
+}
+/* Dazzle clay: three tiles across half the width, flush with the scenes above */
+.feature .grid-clay {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.feature .lemme-extra .grid-clay {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.feature-2 {
+  margin-top: 0;
+}
+.case.feature {
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+.feature .render-time {
+  padding: 0 10px 0 2px;
+}
+/* Dazzle clay fills the row: three square crops, no empty half */
+#your-product .grid-clay {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#your-product .grid-clay img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.archive {
+  margin-top: 0;
+}
+/* Keep the clay row low so it stays tertiary */
+#your-product .grid-clay img {
+  aspect-ratio: 16 / 10;
+  object-position: 50% 30%;
+}
+/* No intro: the page opens straight on Dazzle Dry */
+#your-product {
+  border-top: 0;
+  padding-top: clamp(40px, 5vw, 72px);
+}
+/* Dazzle: 3 viewport + 3 clay in one row, uncropped */
+.dazzle-extra {
+  grid-template-columns: 1fr 1fr;
+}
+.dazzle-extra .grid-5,
+.dazzle-extra .grid-clay {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#your-product .dazzle-extra .grid-clay img {
+  aspect-ratio: auto;
+  object-fit: initial;
+}
+@media (max-width: 1100px) {
+  .dazzle-extra {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Instagram mockup: first tile of the grid. Phone and feed stay put; only the post image cycles */
+.feature .grid-ig {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.ig-mock {
+  position: relative;
+  cursor: default;
+}
+.ig-mock > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ig-post {
+  position: absolute;
+  left: 18.652%;
+  top: 21.832%;
+  width: 62.207%;
+  height: 54.432%;
+  overflow: hidden;
+}
+.ig-post img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  opacity: 0;
+  animation: ig-cycle 16s infinite;
+}
+.ig-post img:nth-child(1) { animation-delay: 0s; }
+.ig-post img:nth-child(2) { animation-delay: 4s; }
+.ig-post img:nth-child(3) { animation-delay: 8s; }
+.ig-post img:nth-child(4) { animation-delay: 12s; }
+@keyframes ig-cycle {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  25% { opacity: 1; }
+  29% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ig-post img { animation: none; }
+  .ig-post img:first-child { opacity: 1; }
+}
+@media (max-width: 900px) {
+  .feature .grid-ig {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .feature .grid-ig .ig-mock {
+    grid-column: 1 / -1;
+  }
+}
+/* Mockup large: 2×2 block, the four scenes fill the other 2×2 */
+.feature .grid-ig {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.feature .grid-ig .ig-mock {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+@media (max-width: 900px) {
+  .feature .grid-ig {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .feature .grid-ig .ig-mock {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* Dazzle: tall Instagram mockup on the left, films + scenes on the right */
+.dz-show {
+  display: grid;
+  grid-template-columns: 27fr 73fr;
+  align-items: stretch;
+}
+.dz-right {
+  min-width: 0;
+}
+.ig-tall {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+  background: #e9d6c6;
+}
+.ig-frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  aspect-ratio: 1024 / 1536;
+  height: 100%;
+  transform: translateX(-50%);
+}
+.ig-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.ig-tall .ig-post {
+  left: 18.652%;
+  top: 23.307%;
+  width: 62.207%;
+  height: 48.372%;
+}
+@media (max-width: 900px) {
+  .dz-show {
+    grid-template-columns: 1fr;
+  }
+  .ig-tall {
+    aspect-ratio: 1024 / 1536;
+    max-height: 90vh;
+  }
+}
+.dz-show {
+  grid-template-columns: 33fr 67fr;
+}
+.ig-tall {
+  margin: 0;
+}
+.dz-right .render-time {
+  padding-left: 12px;
+}
+/* Dazzle mockup: images and films take turns inside the post */
+.ig-post[data-seq] > img,
+.ig-post[data-seq] > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  opacity: 0;
+  animation: none;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.62s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+/* swipe like a finger on the feed: in from the right, out to the left */
+.ig-post[data-seq] > .is-on {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.ig-post[data-seq] > .is-out {
+  opacity: 1;
+  transform: translate3d(-100%, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ig-post[data-seq] > img,
+  .ig-post[data-seq] > video {
+    transition: none;
+  }
+}
+
+/* 3D model card (three.js viewer, Sketchfab-style): one per product section */
+.model-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  --mc-bg: #ecece8;
+  background: var(--mc-bg);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.mc-stage {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  max-height: 78vh;
+  min-height: 380px;
+  cursor: grab;
+}
+.model-card.is-active .mc-stage:active {
+  cursor: grabbing;
+}
+.mc-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  touch-action: pan-y;
+}
+.model-card.is-ready .mc-canvas {
+  opacity: 1;
+}
+.mc-load {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(220px, 40%);
+  height: 2px;
+  transform: translate(-50%, -50%);
+  background: var(--line);
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+.mc-load i {
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s linear;
+}
+.model-card.is-ready .mc-load,
+.model-card.is-failed .mc-load {
+  opacity: 0;
+}
+.mc-hint {
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  margin: 0;
+  padding: 6px 12px;
+  font: 500 12px/1.3 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.model-card.is-ready .mc-hint,
+.model-card.is-failed .mc-hint {
+  opacity: 1;
+}
+.model-card.is-active .mc-hint {
+  opacity: 0;
+}
+.mc-hint-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .mc-hint-mouse {
+    display: none;
+  }
+  .mc-hint-touch {
+    display: inline;
+  }
+}
+.mc-tools {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.model-card.is-ready .mc-tools {
+  opacity: 1;
+}
+.mc-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.7);
+  backdrop-filter: blur(6px);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.mc-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mc-btn:hover {
+  background: #fff;
+}
+.mc-btn[aria-pressed='true'] {
+  background: var(--paper);
+  color: #fff;
+}
+.mc-btn:focus-visible {
+  outline: 2px solid var(--render);
+  outline-offset: 2px;
+}
+.mc-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px var(--gp);
+  border-top: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.35);
+  font: 500 13px/1.3 var(--sans);
+  color: var(--paper);
+}
+.mc-tag {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: #fff;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+}
+.mc-meta {
+  margin-left: auto;
+  font: 12px/1.3 var(--mono);
+  color: var(--muted);
+}
+.model-card:fullscreen {
+  background: var(--mc-bg);
+}
+.model-card:fullscreen .mc-stage {
+  flex: 1;
+  aspect-ratio: auto;
+  max-height: none;
+}
+@media (max-width: 900px) {
+  .mc-stage {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    max-height: 80vh;
+  }
+  .mc-meta {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .mc-hint {
+    white-space: normal;
+    max-width: calc(100% - 190px);
+    border-radius: 12px;
+  }
+}
+
+/* Hardware note in place of the spec chips */
+.rig-note {
+  max-width: 100%;
+  margin: 0 auto;
+  font: 400 13px/1.55 var(--sans);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ==========================================================
+   Client products (Dazzle Dry, Lemme Skin): one layout for both
+   1 hero   : Instagram mockup (1 column) + 3D viewer (3 columns)
+   2 films  : 4 across
+   3 stills : 4 across (Lemme: 7, first one large)
+   4 process: 3D viewport + clay
+   Columns line up with the 4-across films below.
+   ========================================================== */
+.feature .pv-h {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.pv-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: stretch;
+}
+.pv-hero > .ig-tall {
+  min-height: 0;
+  aspect-ratio: 1024 / 1536;
+}
+.pv-hero > .model-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+.pv-hero > .model-card .mc-stage {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+  max-height: none;
+}
+.feature .pv-films,
+.feature .pv-stills {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.feature .pv-stills-7 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.pv-stills-7 > figure:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.pv-films video,
+.pv-stills img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--panel);
+}
+.pv-films figure {
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+.pv-films figure > video {
+  height: auto;
+  margin-top: auto;
+}
+.pv-films .render-time {
+  padding: 14px 12px 12px;
+  margin: 0;
+}
+.pv-process {
+  margin-top: 0;
+}
+@media (max-width: 900px) {
+  .pv-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pv-hero > .ig-tall {
+    width: 100%;
+    max-height: 85vh;
+    aspect-ratio: auto;
+    height: min(150vw, 85vh);
+  }
+  .pv-hero > .model-card {
+    border-left: 0;
+  }
+  .pv-hero > .model-card .mc-stage {
+    flex: none;
+    aspect-ratio: 4 / 5;
+    max-height: 80vh;
+  }
+  .feature .pv-films,
+  .feature .pv-stills,
+  .feature .pv-stills-7 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pv-stills-7 > figure:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}

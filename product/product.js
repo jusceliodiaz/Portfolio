@@ -200,3 +200,105 @@
     track.appendChild(copy);
   });
 })();
+
+// Instagram mockup: post alternates image → film; the phone and feed never change
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.ig-post[data-seq]').forEach((box) => {
+    const items = [...box.children];
+    if (!items.length || reduce) return;
+    // shuffled every round, images and films still taking turns, so it never mirrors the grid order
+    const imgs = items.filter((o) => o.tagName !== 'VIDEO');
+    const vids = items.filter((o) => o.tagName === 'VIDEO');
+    const shuffle = (a) => {
+      a = [...a];
+      for (let k = a.length - 1; k > 0; k--) {
+        const r = Math.floor(Math.random() * (k + 1));
+        [a[k], a[r]] = [a[r], a[k]];
+      }
+      return a;
+    };
+    const fixed = box.dataset.seq === 'fixed';
+    // a film and the still of the same scene (data-pair) never sit close together,
+    // including across the seam from one round to the next
+    const pair = (o) => o && o.dataset.pair;
+    const spread = (out, avoid, gap) =>
+      out.every((o, k) => {
+        if (!pair(o)) return true;
+        for (let d = 1; d <= gap; d++) if (k - d >= 0 && pair(out[k - d]) === pair(o)) return false;
+        return !(k < gap && avoid && (avoid === o || pair(avoid) === pair(o)));
+      });
+    const build = (avoid) => {
+      if (fixed) return items;
+      let best;
+      for (let tries = 0; tries < 200; tries++) {
+        const im = shuffle(imgs);
+        const vd = shuffle(vids);
+        const out = [];
+        for (let k = 0; k < Math.max(im.length, vd.length); k++) {
+          if (im[k]) out.push(im[k]);
+          if (vd[k]) out.push(vd[k]);
+        }
+        if (spread(out, avoid, 2)) return out;
+        if (!best && spread(out, avoid, 1)) best = out;
+      }
+      return best || items;
+    };
+    let order = fixed ? items : build(items.find((o) => o.classList.contains('is-on')));
+    let i = 0;
+    let z = 1;
+    let current = items.find((o) => o.classList.contains('is-on')) || null;
+    let timer;
+    let running = false;
+    const next = () => {
+      if (i + 1 >= order.length) {
+        order = build(current);
+        show(0);
+      } else show(i + 1);
+    };
+    const show = (k) => {
+      clearTimeout(timer);
+      const prev = current;
+      i = k;
+      const el = order[k];
+      current = el;
+      // the new item fades in on top; the old one stays fully visible underneath until it is covered,
+      // so the mockup's baked-in post never shows through mid-fade
+      el.style.zIndex = ++z;
+      // swipe: the new post slides in from the right while the old one leaves to the left
+      el.classList.remove('is-out');
+      el.classList.add('is-on');
+      if (prev && prev !== el) {
+        prev.classList.remove('is-on');
+        prev.classList.add('is-out');
+        setTimeout(() => {
+          if (prev !== current) prev.classList.remove('is-out');
+          if (prev.tagName === 'VIDEO' && prev !== current) prev.pause();
+        }, 700);
+      }
+      if (!running) return;
+      if (el.tagName === 'VIDEO') {
+        el.currentTime = 0;
+        el.onended = next;
+        el.play().catch(next);
+        timer = setTimeout(next, 9000); // safety if a film stalls
+      } else {
+        timer = setTimeout(next, 3500);
+      }
+      // warm up the item after this one
+      const after = order[k + 1];
+      if (after && after.tagName === 'VIDEO' && after.preload === 'none') after.preload = 'auto';
+    };
+    new IntersectionObserver(
+      ([e]) => {
+        running = e.isIntersecting;
+        if (running) show(i);
+        else {
+          clearTimeout(timer);
+          items.forEach((o) => o.tagName === 'VIDEO' && o.pause());
+        }
+      },
+      { threshold: 0.25 }
+    ).observe(box);
+  });
+})();

@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/product/(img|video)/(.*)",
+      "source": "/product/(img|video|models|vendor)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
