@@ -2101,3 +2101,90 @@ video[data-autoplay] {
     grid-row: auto;
   }
 }
+
+/* Instagram mockup: swipe control + hint pill */
+.pv-hero > .ig-tall {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pv-hero > .ig-tall:active {
+  cursor: grabbing;
+}
+.pv-hero > .ig-tall:focus-visible {
+  outline: 2px solid var(--ink, #111);
+  outline-offset: -2px;
+}
+.ig-post.is-back > img,
+.ig-post.is-back > video {
+  transform: translate3d(-100%, 0, 0);
+}
+.ig-post.is-back > .is-on {
+  transform: translate3d(0, 0, 0);
+}
+.ig-post.is-back > .is-out {
+  transform: translate3d(100%, 0, 0);
+}
+.ig-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 7px 12px;
+  transform: translateX(-50%);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.02em;
+  color: #fff;
+  white-space: nowrap;
+  background: rgb(20 20 20 / 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 999px;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.ig-hint svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: ig-nudge 1.6s ease-in-out infinite;
+}
+.ig-hint svg:last-child {
+  animation-name: ig-nudge-r;
+}
+@keyframes ig-nudge-r {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+@keyframes ig-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+.ig-hint-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .ig-hint-mouse {
+    display: none;
+  }
+  .ig-hint-touch {
+    display: inline;
+  }
+}
+.ig-mock.is-swiped .ig-hint {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ig-hint {
+    display: none;
+  }
+}

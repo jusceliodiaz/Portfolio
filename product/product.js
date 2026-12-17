@@ -251,6 +251,7 @@
     let timer;
     let running = false;
     const next = () => {
+      setDir(false);
       if (i + 1 >= order.length) {
         order = build(current);
         show(0);
@@ -289,6 +290,49 @@
       const after = order[k + 1];
       if (after && after.tagName === 'VIDEO' && after.preload === 'none') after.preload = 'auto';
     };
+    // Swipe: drag the phone sideways (finger or mouse), or use the arrow keys, to change post
+    const fig = box.closest('.ig-mock');
+    const setDir = (back) => {
+      if (box.classList.contains('is-back') === back) return;
+      const idle = items.filter((o) => !o.classList.contains('is-on') && !o.classList.contains('is-out'));
+      idle.forEach((o) => (o.style.transition = 'none'));
+      box.classList.toggle('is-back', back);
+      void box.offsetWidth;
+      idle.forEach((o) => (o.style.transition = ''));
+    };
+    const go = (step) => {
+      fig.classList.add('is-swiped');
+      setDir(step < 0);
+      const k = i + step;
+      if (k >= order.length) {
+        order = build(current);
+        show(0);
+      } else show(k < 0 ? order.length - 1 : k);
+    };
+    if (fig) {
+      fig.tabIndex = 0;
+      fig.setAttribute('aria-label', 'Instagram mockup. Swipe or use the arrow keys to change the post');
+      let x0 = null;
+      let y0 = 0;
+      fig.addEventListener('pointerdown', (e) => {
+        x0 = e.clientX;
+        y0 = e.clientY;
+      });
+      const end = (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0;
+        const dy = e.clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1);
+      };
+      fig.addEventListener('pointerup', end);
+      fig.addEventListener('pointercancel', () => (x0 = null));
+      fig.addEventListener('dragstart', (e) => e.preventDefault());
+      fig.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') (e.preventDefault(), go(1));
+        if (e.key === 'ArrowLeft') (e.preventDefault(), go(-1));
+      });
+    }
     new IntersectionObserver(
       ([e]) => {
         running = e.isIntersecting;
@@ -301,4 +345,24 @@
       { threshold: 0.25 }
     ).observe(box);
   });
+})();
+
+// Film posters load only when the film comes near the screen (lighter first load on phones)
+(() => {
+  const vids = document.querySelectorAll('video[data-poster]');
+  const set = (v) => {
+    v.poster = v.dataset.poster;
+    v.removeAttribute('data-poster');
+  };
+  if (!('IntersectionObserver' in window)) return vids.forEach(set);
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        set(e.target);
+        io.unobserve(e.target);
+      }),
+    { rootMargin: '600px 0px' },
+  );
+  vids.forEach((v) => io.observe(v.closest('.ig-post') || v));
 })();
