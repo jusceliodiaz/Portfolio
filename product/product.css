@@ -2188,3 +2188,28 @@ video[data-autoplay] {
     display: none;
   }
 }
+
+/* Nail lacquer: clay ↔ final trio with making-of passes under each scene */
+.lacquer .trio-cap {
+  margin: 0;
+  padding: 10px 2px 8px;
+}
+.lacquer .lq-passes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 0;
+}
+.lacquer .lq-passes img {
+  border-radius: 3px;
+}
+.lacquer .lq-passes figcaption {
+  padding: 6px 0 0;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .lacquer .trio {
+    gap: clamp(28px, 6vw, 40px);
+  }
+}
